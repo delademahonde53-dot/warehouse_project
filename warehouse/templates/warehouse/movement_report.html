@@ -1,0 +1,46 @@
+{% extends "warehouse/base.html" %}
+{% block content %}
+<h1>Отчёт «Движение за период»</h1>
+
+<form method="get" class="row g-2 mb-3">
+  <div class="col-md-3">
+    <label>С:</label>
+    <input type="date" name="from" value="{{ date_from }}" class="form-control">
+  </div>
+  <div class="col-md-3">
+    <label>По:</label>
+    <input type="date" name="to" value="{{ date_to }}" class="form-control">
+  </div>
+  <div class="col-md-2">
+    <label>&nbsp;</label>
+    <button class="btn btn-primary w-100">Показать</button>
+  </div>
+</form>
+
+<h3>По типам</h3>
+<table class="table bg-white">
+  <thead><tr><th>Тип</th><th>Кол-во</th></tr></thead>
+  <tbody>
+  {% for r in by_type %}
+    <tr><td>{{ r.operation__type }}</td><td>{{ r.total_qty }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<h3>Детали</h3>
+<table class="table bg-white">
+  <thead><tr><th>Операция</th><th>Товар</th><th>Кол-во</th><th>Дата</th></tr></thead>
+  <tbody>
+  {% for it in items %}
+    <tr>
+      <td>№{{ it.operation.pk }} {{ it.operation.get_type_display }}</td>
+      <td>{{ it.product }}</td>
+      <td>{{ it.quantity }}</td>
+      <td>{{ it.operation.confirmed_at|date:"d.m.Y H:i" }}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="4" class="text-muted">Нет данных</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

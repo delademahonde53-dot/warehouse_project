@@ -1,0 +1,37 @@
+{% extends "warehouse/base.html" %}
+{% block content %}
+<div class="card mb-4">
+  <div class="card-body">
+    <h1>{{ product.name }}</h1>
+    <p><strong>Артикул:</strong> {{ product.sku }}</p>
+    <p><strong>Категория:</strong> {{ product.category.name }}</p>
+    <p><strong>Поставщик:</strong> {{ product.supplier.name|default:"—" }}</p>
+    <p><strong>Цена:</strong> {{ product.price }} ₽</p>
+    <p><strong>Остаток:</strong>
+      {% if stock %}{{ stock.quantity }} {{ product.unit }}{% else %}0{% endif %}
+      {% if stock.is_low %}<span class="badge bg-warning">низкий</span>{% endif %}
+    </p>
+    <p><strong>Мин. остаток:</strong> {{ product.min_stock }}</p>
+    <p>{{ product.description|linebreaks }}</p>
+    {% if user.is_superuser %}
+      <a href="{% url 'product_edit' product.pk %}" class="btn btn-outline-primary">Редактировать</a>
+    {% endif %}
+  </div>
+</div>
+
+<h3>Последние операции</h3>
+<table class="table">
+  <thead><tr><th>Операция</th><th>Кол-во</th><th>Дата</th></tr></thead>
+  <tbody>
+  {% for it in recent_operations %}
+    <tr>
+      <td><a href="{% url 'operation_detail' it.operation.pk %}">№{{ it.operation.pk }} {{ it.operation.get_type_display }}</a></td>
+      <td>{{ it.quantity }}</td>
+      <td>{{ it.operation.created_at|date:"d.m.Y H:i" }}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="3" class="text-muted">Нет операций</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "warehouse/base.html" %}
+{% block content %}
+<h1>Отчёт «Остатки»</h1>
+<div class="row mb-3">
+  <div class="col-md-3"><div class="card p-2"><small>Товаров</small><h3>{{ products_count }}</h3></div></div>
+  <div class="col-md-3"><div class="card p-2"><small>Операций</small><h3>{{ operations_count }}</h3></div></div>
+  <div class="col-md-3"><div class="card p-2"><small>Поставщиков</small><h3>{{ suppliers_count }}</h3></div></div>
+  <div class="col-md-3"><div class="card p-2 bg-warning"><small>С низким остатком</small><h3>{{ low_stock_count }}</h3></div></div>
+</div>
+
+<p><strong>Общая стоимость:</strong> {{ total_value }} ₽</p>
+<p><strong>Общая стоимость:</strong> {{ total_value }} ₽</p>
+
+<table class="table bg-white">
+  <thead><tr><th>Товар</th><th>Категория</th><th>Остаток</th><th>Мин.</th><th>Цена</th><th>Стоимость</th></tr></thead>
+  <tbody>
+  {% for s in stocks %}
+    <tr class="{% if s.is_low %}table-warning{% endif %}">
+      <td>{{ s.product }}</td>
+      <td>{{ s.product.category.name }}</td>
+      <td>{{ s.quantity }} {{ s.product.unit }}</td>
+      <td>{{ s.product.min_stock }}</td>
+      <td>{{ s.product.price }}</td>
+      <td>{{ s.quantity|floatformat:0 }}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="6" class="text-muted">Нет данных</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

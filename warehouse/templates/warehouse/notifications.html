@@ -1,0 +1,17 @@
+{% extends "warehouse/base.html" %}
+{% block content %}
+<h1>Уведомления</h1>
+<table class="table bg-white">
+  <thead><tr><th>Сообщение</th><th>Когда</th></tr></thead>
+  <tbody>
+  {% for n in notifications %}
+    <tr>
+      <td>{% if n.url %}<a href="{{ n.url }}">{{ n.message }}</a>{% else %}{{ n.message }}{% endif %}</td>
+      <td>{{ n.created_at|date:"d.m.Y H:i" }}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="2" class="text-muted">Уведомлений нет</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

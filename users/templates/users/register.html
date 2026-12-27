@@ -1,0 +1,10 @@
+{% extends "warehouse/base.html" %}
+{% block content %}
+<h1>Регистрация</h1>
+<form method="post" class="card p-3" style="max-width: 400px;">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn btn-primary">Зарегистрироваться</button>
+  <a href="{% url 'login' %}" class="btn btn-link">Уже есть аккаунт</a>
+</form>
+{% endblock %}
